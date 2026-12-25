@@ -816,7 +816,7 @@ class CatCMAwM:
             q_sum = self._q[i, :Ki].sum()
             tmp = q_sum - self._qmin[i] * Ki
             self._q[i, :Ki] -= (q_sum - 1) * (self._q[i, :Ki] - self._qmin[i]) / tmp
-            self._q[i, :Ki] /= self._q[i, :Ki].sum()
+            self._q[i, :Ki] *= 1.0 / self._q[i, :Ki].sum()
 
     def ask(self) -> CatCMAwM.Solution:
         """Sample a solution from the current search distribution.
