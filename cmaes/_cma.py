@@ -371,7 +371,7 @@ class CMA:
         assert delta_h_sigma <= 1
 
         # (eq.47)
-        rank_one = np.outer(self._pc, self._pc)
+        rank_one = self._pc[:, None] * self._pc[None, :]
 
         rank_mu = np.sum(w_io.reshape(-1, 1, 1) * np.einsum("...i,...j->...ij", y_k, y_k), axis=0)
         # The above line is equivalent to:
