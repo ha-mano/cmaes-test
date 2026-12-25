@@ -501,7 +501,7 @@ class CatCMAwM:
         # Variables with fewer categories are zero-padded at the end.
         rand_q = self._rng.rand(self._Nca, 1)
         cum_q = self._q.cumsum(axis=1)
-        c = (cum_q - self._q <= rand_q) & (rand_q < cum_q)
+        c = np.logical_and(cum_q - self._q <= rand_q, rand_q < cum_q)
         return c
 
     def _repair_continuous_params(self, continuous_param: np.ndarray) -> np.ndarray:
