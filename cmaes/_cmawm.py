@@ -330,7 +330,7 @@ class CMAwM:
 
         # simultaneous equations
         self._A[self._discrete_idx] = self._A[self._discrete_idx] + side_mask * (
-            (self.m_z_lim_up - self.m_z_lim_low) / ((chi_low_sq + chi_up_sq) * sigma * C_diag_sq)
+            (self.m_z_lim_up - self.m_z_lim_low) / ((chi_low_sq + chi_up_sq) * (sigma * C_diag_sq))
             - self._A[self._discrete_idx]
         )
         mean[self._discrete_idx] = mean[self._discrete_idx] + side_mask * (
