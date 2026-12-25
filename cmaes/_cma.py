@@ -378,10 +378,8 @@ class CMA:
         # rank_mu = np.sum(np.array([w * np.outer(y, y) for w, y in zip(w_io, y_k)]), axis=0)
 
         self._C = (
-            (1 + self._c1 * delta_h_sigma - self._c1 - self._cmu * np.sum(self._weights)) * self._C
-            + self._c1 * rank_one
-            + self._cmu * rank_mu
-        )
+            1 + self._c1 * delta_h_sigma - self._c1 - self._cmu * np.sum(self._weights)
+        ) * self._C + (self._c1 * rank_one + self._cmu * rank_mu)
 
         # Learning rate adaptation: https://arxiv.org/abs/2304.03473
         if self._lr_adapt:
